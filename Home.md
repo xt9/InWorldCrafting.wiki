@@ -17,6 +17,11 @@ Create 8 sticks 75% of the time when Acacia Planks placed in the world is hit by
 Create a Block of Charcoal when 4 pieces of logWood has burned for 60 ticks.
 `mods.inworldcrafting.FireCrafting.addRecipe(<thermalfoundation:storage_resource>, <ore:logWood> * 4, 60);`
 *** 
+Add a recipe that uses FireCrafting and ignores the modblacklist. If Astral Sorcery was loaded this would normally fail since it uses ore:logWood for crafting Infused Wood, but adding the `false` parameter to the end of the method call ignores the blacklist check.
+`mods.inworldcrafting.FireCrafting.addRecipe(<minecraft:diamond>, <ore:logWood> * 16, 40, false);`  
+
+Blacklists are not done for Explosion recipes since they are generally compatible with other mods.
+*** 
 # Documentation
 
 The `inputItem` ingredient in all of these methods can be a `IItemStack` or an `OreDictEntry`, the recipe will not be added if the ingredient contains a `ILiquidStack`  
@@ -25,25 +30,31 @@ The `inputItem` ingredient in all of these methods can be a `IItemStack` or an `
 import should be `mods.inworldcrafting.FluidToItem`
 
 **Usage**  
-`FluidToItem.transform(IItemStack output, ILiquidStack inputFluid, IIngredient inputItem, @Optional boolean consume);`    
+`FluidToItem.transform(IItemStack output, ILiquidStack inputFluid, IIngredient inputItem, @Optional boolean consume, @Optional boolean blacklistCheck);`    
 
-The default consume value for this method is `false`, so if you want the `inputItem` to be consumed when transforming the liquid you have to pass `true` to the method.
+The default consume value for this method is `true`, so if you don't want the `inputItem` to be consumed when transforming the liquid you have to pass `false` as the 4th paramater to the method.  
+
+If you want to disable the blacklist check you pass `false` as the 5th paramater.
 
 ## Fluid to Fluid Transformation
 import should be `mods.inworldcrafting.FluidToFluid`  
 
 **Usage**  
-`FluidToFluid.transform(ILiquidStack output, ILiquidStack inputFluid, IIngredient inputItem, @Optional boolean consume);`    
+`FluidToFluid.transform(ILiquidStack output, ILiquidStack inputFluid, IIngredient inputItem, @Optional boolean consume, @Optional boolean blacklistCheck);`    
 
-The default consume value for this method is `true`, so if you don't want the `inputItem` to be consumed when transforming the liquid you have to pass `false` to the method.
+The default consume value for this method is `true`, so if you don't want the `inputItem` to be consumed when transforming the liquid you have to pass `false` as the 4th paramater to the method.  
+
+If you want to disable the blacklist check you pass `false` as the 5th paramater.
 
 ## Burning Items
 import should be `mods.inworldcrafting.FireCrafting`  
 
 **Usage**  
-`FireCrafting.addRecipe(IItemStack output, IIngredient inputItem, @Optional int ticks);`  
+`FireCrafting.addRecipe(IItemStack output, IIngredient inputItem, @Optional int ticks, @Optional boolean blacklistCheck);`  
 
-The default number of ticks to create the output is `40` (2 seconds)
+The default number of ticks to create the output is `40` (2 seconds)  
+
+If you want to disable the blacklist check you pass `false` as the 4rd paramater.
 
 ## Exploding Items/Blocks
 import should be `mods.inworldcrafting.ExplosionCrafting`  
