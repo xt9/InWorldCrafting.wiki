@@ -1,12 +1,12 @@
 # Examples
 Creates lava by dropping 4x of any logWood into cryotheum.  
-`mods.inworldcrafting.FluidToFluid.transform(<liquid:lava>, <liquid:cryotheum>, <ore:logWood> * 4);`
+`mods.inworldcrafting.FluidToFluid.transform(<liquid:lava>, <liquid:cryotheum>, [<ore:logWood> * 4]);`
 ***
 Creates Treated Wood by dropping 4 pieces of Birch Planks in Creosote.
-`mods.inworldcrafting.FluidToItem.transform(<immersiveengineering:treated_wood>, <liquid:creosote>, <minecraft:planks:2>);`
+`mods.inworldcrafting.FluidToItem.transform(<immersiveengineering:treated_wood>, <liquid:creosote>, [<minecraft:planks:2>]);`
 ***
 Creates a Water Bottle by dropping a Glass Bottle in Water, consumes the Water sourceblock.  
-`mods.inworldcrafting.FluidToItem.transform(<minecraft:potion>.withTag({Potion: "minecraft:water"}), <liquid:water>, <minecraft:glass_bottle>, true);`
+`mods.inworldcrafting.FluidToItem.transform(<minecraft:potion>.withTag({Potion: "minecraft:water"}), <liquid:water>, [<minecraft:glass_bottle>], true);`
 ***
 Create Steel 15% of the time when ingotIron dropped in the world is hit by an Explosion.  
 `mods.inworldcrafting.ExplosionCrafting.explodeItemRecipe(<ore:ingotSteel>.firstItem, <ore:ingotIron>, 15);`
@@ -24,7 +24,7 @@ The `inputItem` ingredient in all of these methods can be a `IItemStack` or an `
 import should be `mods.inworldcrafting.FluidToItem`
 
 **Usage**  
-`FluidToItem.transform(IItemStack output, ILiquidStack inputFluid, IIngredient inputItem, @Optional boolean consume);`    
+`FluidToItem.transform(IItemStack output, ILiquidStack inputFluid, IIngredient[] inputItems, @Optional boolean consume);`    
 
 The default consume value for this method is `true`, so if you don't want the `inputItem` to be consumed when transforming the liquid you have to pass `false` as the 4th paramater to the method.  
 
@@ -32,7 +32,7 @@ The default consume value for this method is `true`, so if you don't want the `i
 import should be `mods.inworldcrafting.FluidToFluid`  
 
 **Usage**  
-`FluidToFluid.transform(ILiquidStack output, ILiquidStack inputFluid, IIngredient inputItem, @Optional boolean consume);`    
+`FluidToFluid.transform(ILiquidStack output, ILiquidStack inputFluid, IIngredient[] inputItems, @Optional boolean consume);`    
 
 The default consume value for this method is `true`, so if you don't want the `inputItem` to be consumed when transforming the liquid you have to pass `false` as the 4th paramater to the method.  
 
