@@ -16,18 +16,6 @@ Create 8 sticks 75% of the time when Acacia Planks placed in the world is hit by
 ***
 Create a Block of Charcoal when 4 pieces of logWood has burned for 60 ticks.
 `mods.inworldcrafting.FireCrafting.addRecipe(<thermalfoundation:storage_resource>, <ore:logWood> * 4, 60);`
-## Behaviour overlap blacklist
-[Current blacklist](https://github.com/xt9/InWorldCrafting/blob/master/src/main/java/xt9/inworldcrafting/common/util/ModClashInfo.java#L23)  
-
-  
-Some mods dont use a custom `EntityItem` to do their In-world crafting, for example Extra Utilities Demon Ingots can be crafted even if you have added a recipe that uses `Gold Ingots` to **InWorldCrafting**. However they are still added to the blacklist for awareness.  
-### Ignoring the blacklist
-Add a recipe that uses FireCrafting and ignores the modblacklist. If Deep Mob Learning was loaded this would normally fail since it uses `<deepmoblearning:glitch_fragment>` for crafting Glitch Infused Ingots, but adding the `false` parameter to the end of the method call ignores the blacklist check.  
-
-`mods.inworldcrafting.FireCrafting.addRecipe(<minecraft:diamond>, <deepmoblearning:glitch_fragment>, 40, false);`  
-
-Blacklists are not done for Explosion recipes since they are generally compatible with other mods.
-*** 
 # Documentation
 
 The `inputItem` ingredient in all of these methods can be a `IItemStack` or an `OreDictEntry`, the recipe will not be added if the ingredient contains a `ILiquidStack`  
