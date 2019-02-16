@@ -24,31 +24,25 @@ The `inputItem` ingredient in all of these methods can be a `IItemStack` or an `
 import should be `mods.inworldcrafting.FluidToItem`
 
 **Usage**  
-`FluidToItem.transform(IItemStack output, ILiquidStack inputFluid, IIngredient inputItem, @Optional boolean consume, @Optional boolean blacklistCheck);`    
+`FluidToItem.transform(IItemStack output, ILiquidStack inputFluid, IIngredient inputItem, @Optional boolean consume);`    
 
 The default consume value for this method is `true`, so if you don't want the `inputItem` to be consumed when transforming the liquid you have to pass `false` as the 4th paramater to the method.  
-
-If you want to disable the blacklist check you pass `false` as the 5th paramater.
 
 ## Fluid to Fluid Transformation
 import should be `mods.inworldcrafting.FluidToFluid`  
 
 **Usage**  
-`FluidToFluid.transform(ILiquidStack output, ILiquidStack inputFluid, IIngredient inputItem, @Optional boolean consume, @Optional boolean blacklistCheck);`    
+`FluidToFluid.transform(ILiquidStack output, ILiquidStack inputFluid, IIngredient inputItem, @Optional boolean consume);`    
 
 The default consume value for this method is `true`, so if you don't want the `inputItem` to be consumed when transforming the liquid you have to pass `false` as the 4th paramater to the method.  
-
-If you want to disable the blacklist check you pass `false` as the 5th paramater.
 
 ## Burning Items
 import should be `mods.inworldcrafting.FireCrafting`  
 
 **Usage**  
-`FireCrafting.addRecipe(IItemStack output, IIngredient inputItem, @Optional int ticks, @Optional boolean blacklistCheck);`  
+`FireCrafting.addRecipe(IItemStack output, IIngredient inputItem, @Optional int ticks);`  
 
 The default number of ticks to create the output is `40` (2 seconds)  
-
-If you want to disable the blacklist check you pass `false` as the 4rd paramater.
 
 ## Exploding Items/Blocks
 import should be `mods.inworldcrafting.ExplosionCrafting`  
