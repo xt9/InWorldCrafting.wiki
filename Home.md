@@ -17,16 +17,16 @@ Create 8 sticks 75% of the time when Acacia Planks placed in the world is hit by
 Create a Block of Charcoal when 4 pieces of logWood has burned for 60 ticks.
 `mods.inworldcrafting.FireCrafting.addRecipe(<thermalfoundation:storage_resource>, <ore:logWood> * 4, 60);`
 # Documentation
+## Note on fluidcrafting
+**Don't add the same ingredient multiple times, use `<ingredient> * count`. It's there for a reason.**  
+The game merges nearby items into stacks so finding multiple ingredients of the same type in one BlockSpace only happens when the first entityitem gets a full stack of items.
 
-The `inputItem` ingredient in all of these methods can be a `IItemStack` or an `OreDictEntry`, the recipe will not be added if the ingredient contains a `ILiquidStack`  
 
 ## Fluid to Item Transformation
 import should be `mods.inworldcrafting.FluidToItem`
 
 **Usage**  
 `FluidToItem.transform(IItemStack output, ILiquidStack inputFluid, IIngredient[] inputItems, @Optional boolean consume);`  
-
-**Don't add the same ingredient multiple times, use `<ingredient> * count`. It's there for a reason.**  
  
 The default consume value for this method is `true`, so if you don't want the `inputItem` to be consumed when transforming the liquid you have to pass `false` as the 4th paramater to the method.  
 
@@ -34,9 +34,7 @@ The default consume value for this method is `true`, so if you don't want the `i
 import should be `mods.inworldcrafting.FluidToFluid`  
 
 **Usage**  
-`FluidToFluid.transform(ILiquidStack output, ILiquidStack inputFluid, IIngredient[] inputItems, @Optional boolean consume);`    
-
-**Don't add the same ingredient multiple times, use `<ingredient> * count`. It's there for a reason.**   
+`FluidToFluid.transform(ILiquidStack output, ILiquidStack inputFluid, IIngredient[] inputItems, @Optional boolean consume);`  
 
 The default consume value for this method is `true`, so if you don't want the `inputItem` to be consumed when transforming the liquid you have to pass `false` as the 4th paramater to the method.  
 
