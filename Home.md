@@ -21,9 +21,9 @@ Create a Block of Charcoal when 4 pieces of logWood has burned for 60 ticks.
 **Don't add the same ingredient multiple times, use `<ingredient> * count`. It's there for a reason.**  
 The game merges nearby items into stacks so finding multiple ingredients of the same type in one BlockSpace only happens when the first EntityItem gets a full stack of items, so the craft won't happen like you would expect.
 ### BAAD!
-`FluidToItem.transform(<thermalfoundation:manainfused>, <liquid:blueslime>, [<ore:ingotSteel>, <ore:ingotSteel>, <ore:dustCobalt>, <ore:nuggetEnderpearl>], true);`
+`FluidToItem.transform(<minecraft:diamond>, <liquid:blueslime>, [<ore:ingotSteel>, <ore:ingotSteel>, <ore:dustCobalt>, <ore:nuggetEnderpearl>], true);`
 ### Goooood
-`FluidToItem.transform(<thermalfoundation:manainfused>, <liquid:blueslime>, [<ore:ingotSteel> * 2, <ore:dustCobalt>, <ore:nuggetEnderpearl>], true);`
+`FluidToItem.transform(<minecraft:diamond>, <liquid:blueslime>, [<ore:ingotSteel> * 2, <ore:dustCobalt>, <ore:nuggetEnderpearl>], true);`
 
 ## Fluid to Item Transformation
 import should be `mods.inworldcrafting.FluidToItem`
