@@ -1,5 +1,5 @@
 # Examples
-Creates lava by dropping 4x of any logWood into cryotheum.  
+Creates lava by dropping 4 pieces of any logWood into cryotheum.  
 `mods.inworldcrafting.FluidToFluid.transform(<liquid:lava>, <liquid:cryotheum>, [<ore:logWood> * 4]);`
 ***
 Creates Treated Wood by dropping some Birch Planks in Creosote.
